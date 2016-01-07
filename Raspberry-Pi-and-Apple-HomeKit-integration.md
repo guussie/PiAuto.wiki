@@ -295,6 +295,8 @@ You can stop Core.js as follows:
 
     forever stop Core.js
 
+Source for what follows: [Stat at boot](http://www.slidequest.com/q/70ang)
+
 If everything works properly, proceed as follows:
 
     cd /etc/init.d
@@ -322,4 +324,18 @@ Paste the following text:
     esac
     
     exit 0
+
+Ctrl-X, Enter
+
+Make the script executable:
+
+    chmod 755 /etc/init.d/homekit
+
+Now make it start at boot automatically:
+
+    update-rc.d homekit defaults
+
+If ever you want it to stop running at boor, do the following:
+
+    update-rc.d -f homekit remove
 
