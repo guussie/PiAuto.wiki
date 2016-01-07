@@ -38,6 +38,10 @@ Check node and npm version and installation
     node -v
     npm -v
 
+If it's not the latest, install the latest as follows:
+
+    npm install npm@latest -g
+
 Clone Homekit Bridge from github, and go into the HAP-NodeJS folder
 
     git clone https://github.com/KhaosT/HAP-NodeJS.git
@@ -260,4 +264,62 @@ Go to the second Terminal window and check the GPIO pins again. Check the differ
 
     wiring readall
 
+If everything looks OK, you can build:
+
+    cd ..
+    npm rebuild
+
+Start the HomeKit Bridge.
+
+    node Core.js
+
+You should now be able to see the HomeKit Bridge working when you use the MyTouchHome app or another HomeKit app on your iPhone.
+
+If everything is working properly, you can exit as superuser:
+
+Ctrl-C
+
+    exit
+
+If you want to run the HomeKit Bridge on boot, do the following:
+
+    cd
+    cd HAP*
+    sudo npm -g install forever
+
+Test forever to run Core.js
+
+    forever start Core.js
+
+You can stop Core.js as follows:
+
+    forever stop Core.js
+
+If everything works properly, proceed as follows:
+
+    cd /etc/init.d
+    sudo nano homekit
+
+Paste the following text:
+
+    #!/bin/sh
+    #/etc/init.d/homekit
+    
+    export PATH=$PATH:/usr/local/bin
+    export NODE_PATH=$NODE_PATH:/usr/local/lib/node_modules
+    
+    case "$1" in
+      start)
+      exec forever --sourceDir=/home/pi/HAP-NodeJS -p Core.js
+      ;;
+    stop)
+      exec forever stop --sourceDir=/home/pi/HAP-NodeJS Core.js
+      ;;
+    *)
+      echo "Usage: /etc/init.d/homekit {start|stop}"
+      exit 1
+      ;;
+    esac
+    
+    exit 0
 
