@@ -262,7 +262,7 @@ Go to the first Terminal or Putty window and run the second Python script:
 
 Go to the second Terminal window and check the GPIO pins again. Check the differences.
 
-    wiring readall
+    wiringpi readall
 
 If everything looks OK, you can build:
 
