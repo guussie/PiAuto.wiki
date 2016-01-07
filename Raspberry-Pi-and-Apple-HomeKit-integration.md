@@ -329,13 +329,13 @@ Ctrl-X, Enter
 
 Make the script executable:
 
-    chmod 755 /etc/init.d/homekit
+    sudo chmod 755 /etc/init.d/homekit
 
 Now make it start at boot automatically:
 
-    update-rc.d homekit defaults
+    sudo update-rc.d homekit defaults
 
 If ever you want it to stop running at boor, do the following:
 
-    update-rc.d -f homekit remove
+    sudo update-rc.d -f homekit remove
 
