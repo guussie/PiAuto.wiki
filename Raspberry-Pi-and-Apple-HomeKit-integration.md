@@ -204,4 +204,60 @@ Rename the accessory, change the "username" a bit (looks MAC address, watch out 
 
 Ctrl-X, Enter
 
+###Step 4: control GPIO pins through Python files
+
+    nano light1.py
+
+Paste the below text:
+
+    import RPi.GPIO as GPIO
+    GPIO.setwarnings(False)
+    
+    GPIO.setmode(GPIO.BOARD)
+    
+    GPIO.setup(16, GPIO.OUT)
+    
+    GPIO.output(16, 1)
+
+Ctrl-X, Enter
+
+    nano light0.py
+
+Paste the below text:
+
+    import RPi.GPIO as GPIO
+    GPIO.setwarnings(False)
+    
+    GPIO.setmode(GPIO.BOARD)
+    
+    GPIO.setup(16, GPIO.OUT)
+    
+    GPIO.output(16, 0)
+
+Ctrl-X, Enter
+
+Follow the instructions here: [Install wiringpi](https://github.com/guussie/PiDS/wiki/06.-Building-the-software)
+
+Open another tab in Terminal or Putty and log in to your Pi.
+
+Check the state of the GPIO pins:
+
+    wiringpi readall
+
+Go to the first Terminal or Putty window and run the first Python script:
+
+    python light1.py
+
+Go to the second Terminal window and check the GPIO pins again. Check the differences.
+
+    wiringpi readall
+
+Go to the first Terminal or Putty window and run the second Python script:
+
+    python light0.py
+
+Go to the second Terminal window and check the GPIO pins again. Check the differences.
+
+    wiring readall
+
 
