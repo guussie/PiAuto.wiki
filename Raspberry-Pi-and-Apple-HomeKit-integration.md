@@ -1,3 +1,5 @@
+WARNING: These are very experimental instructions in the process of being refined, please don't try this unless you know what you do or until I have removed this warning.
+
 Source: [Raspberry Pi 2 and HomeKit](http://www.instructables.com/id/Raspberry-Pi-2-Homekit-from-zero-to-Hey-Siri/?ALLSTEPS)
 
 I am copying most of the elements from the link above, just to understand the steps in the right way.
@@ -44,6 +46,7 @@ If it's not the latest, install the latest as follows:
 
 Clone Homekit Bridge from github, and go into the HAP-NodeJS folder
 
+    apt-get install git-core
     git clone https://github.com/KhaosT/HAP-NodeJS.git
     cd HAP-NodeJS
 
@@ -242,6 +245,28 @@ Ctrl-X, Enter
 
 Follow the instructions here: [Install wiringpi](https://github.com/guussie/PiDS/wiki/06.-Building-the-software)
 
+Install WiringPi:
+
+Source: https://projects.drogon.net/raspberry-pi/wiringpi/
+
+	exit
+	cd
+	git clone git://git.drogon.net/wiringPi
+
+If you have already used the clone operation for the first time, then
+
+	cd wiringPi
+	git pull origin
+
+To build/install do this:
+
+	./build
+
+run the gpio command to check the installation:
+
+	gpio -v
+	gpio readall
+
 Open another tab in Terminal or Putty and log in to your Pi.
 
 Check the state of the GPIO pins:
@@ -266,7 +291,8 @@ Go to the second Terminal window and check the GPIO pins again. Check the differ
 
 If everything looks OK, you can build:
 
-    cd ..
+    sudo su
+    cd HAP*
     npm rebuild
 
 Start the HomeKit Bridge.
@@ -274,6 +300,8 @@ Start the HomeKit Bridge.
     node Core.js
 
 You should now be able to see the HomeKit Bridge working when you use the MyTouchHome app or another HomeKit app on your iPhone.
+
+To add the Light Accessory, use pin code: 03145154
 
 If everything is working properly, you can exit as superuser:
 
@@ -338,4 +366,3 @@ Now make it start at boot automatically:
 If ever you want it to stop running at boor, do the following:
 
     sudo update-rc.d -f homekit remove
-
