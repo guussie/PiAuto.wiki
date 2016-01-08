@@ -1,4 +1,6 @@
-WARNING: These are very experimental instructions in the process of being refined, please don't try this unless you know what you do or until I have removed this warning.
+**WARNING: These are very experimental instructions in the process of being refined, please don't try this unless you know what you do or until I have removed this warning.**
+
+***
 
 Source: [Raspberry Pi 2 and HomeKit](http://www.instructables.com/id/Raspberry-Pi-2-Homekit-from-zero-to-Hey-Siri/?ALLSTEPS)
 
