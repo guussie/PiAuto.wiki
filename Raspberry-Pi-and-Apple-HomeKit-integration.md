@@ -213,7 +213,7 @@ Rename the accessory, change the "username" a bit (looks MAC address, watch out 
 
 Ctrl-X, Enter
 
-###Step 4: control GPIO pins through Python files
+### Step 4: control GPIO pins through Python files
 
     nano light1.py
 
