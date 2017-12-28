@@ -325,7 +325,7 @@ You can stop Core.js as follows:
 
     forever stop Core.js
 
-Source for what follows: [Stat at boot](http://www.slidequest.com/q/70ang)
+Source for what follows: [Start at boot](http://www.slidequest.com/q/70ang)
 
 If everything works properly, proceed as follows:
 
