@@ -58,7 +58,7 @@ Install any missing modules and rebuild (make sure to copy the commands you can'
     npm install node-persist && npm install srp && npm install mdns && npm install ed25519 && npm install curve25519 && npm install debug && npm install python-shell
     npm rebuild
 
-###Step 3: add a new light accessory
+### Step 3: add a new light accessory
 
     cd accessories
     nano myLight_accessory.js
