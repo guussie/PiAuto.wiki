@@ -6,11 +6,11 @@ Source: [Raspberry Pi 2 and HomeKit](http://www.instructables.com/id/Raspberry-P
 
 I am copying most of the elements from the link above, just to understand the steps in the right way.
 
-###Step 1: install Debian Jessie
+### Step 1: install Debian Jessie
 
 See my other Wikis
 
-###Step 2: Installing stuff
+### Step 2: Installing stuff
 
 Login to the Pi with Terminal (Mac) or Putty (Windows)
 
